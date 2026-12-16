@@ -1,0 +1,51 @@
+{
+  "run": 32,
+  "criteria": [
+    {
+      "id": "c1",
+      "revision": 1,
+      "task": 1,
+      "text": "En /clientes se ve el elemento clients-total con el texto «Total» seguido de un número de clientes.",
+      "steps": [
+        {
+          "action": "goto",
+          "page": "clientes"
+        },
+        {
+          "action": "expectVisible",
+          "testId": "clients-total"
+        },
+        {
+          "action": "expectText",
+          "testId": "clients-total",
+          "text": "Total"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "revision": 1,
+      "task": 1,
+      "text": "En /clientes el elemento clients-total aparece antes que la tabla clients-table, que sigue mostrándose con sus filas client-row.",
+      "steps": [
+        {
+          "action": "goto",
+          "page": "clientes"
+        },
+        {
+          "action": "expectVisible",
+          "testId": "clients-total"
+        },
+        {
+          "action": "expectVisible",
+          "testId": "clients-table"
+        },
+        {
+          "action": "expectCount",
+          "testId": "client-row",
+          "min": 1
+        }
+      ]
+    }
+  ]
+}
