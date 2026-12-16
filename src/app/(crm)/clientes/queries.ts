@@ -9,6 +9,12 @@ export async function listClients(type?: ClientType) {
   );
 }
 
+/** Total number of clients, without any filter. */
+export async function countClients() {
+  const [row] = await getDb().select({ value: count() }).from(clients);
+  return row?.value ?? 0;
+}
+
 /** Clients for a <select>: id and display name only. */
 export async function listClientOptions() {
   return getDb()

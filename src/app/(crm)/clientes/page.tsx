@@ -7,7 +7,7 @@ import { Loading, PageHeader } from "@/components/page-header";
 import { EmptyRow, Table, Td, Th, Tr } from "@/components/table";
 import { ClientSearch } from "./client-search";
 import { ClientTypeFilter } from "./client-type-filter";
-import { listClients } from "./queries";
+import { countClients, listClients } from "./queries";
 
 export const metadata: Metadata = { title: "Clientes · crm-demo" };
 
@@ -34,10 +34,23 @@ export default function ClientsPage({
           </div>
         }
       />
+      <Suspense fallback={null}>
+        <ClientsTotal />
+      </Suspense>
       <Suspense fallback={<Loading />}>
         <ClientsTable searchParams={searchParams} />
       </Suspense>
     </>
+  );
+}
+
+async function ClientsTotal() {
+  await connection();
+  const total = await countClients();
+  return (
+    <p className="mb-3 text-sm text-slate-600" data-testid="clients-total">
+      Total: {total} {total === 1 ? "cliente" : "clientes"}
+    </p>
   );
 }
 
